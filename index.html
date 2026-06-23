@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免費線上生命靈數計算機 | 占數術性格特質與天賦連線分析</title>
+    <meta name="description" content="最精準的線上生命靈數計算工具。輸入出生年月日，即可免費分析您的生命靈數（1-9號人）、天賦數、命運九宮格以及特質連線。深入了解您的個性、優勢、愛情與事業運勢。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 頂部背景與標題 -->
+    <header class="app-header">
+        <div class="header-bg-gradient"></div>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <span class="logo-text">AstroNumerology</span>
+            </div>
+            <h1>生命靈數與九宮格連線計算機</h1>
+            <p class="subtitle">解鎖您的出生年月日密碼，探索生命藍圖、天賦優勢與性格特質</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- 輸入卡片 -->
+        <section class="card input-card animate-fade-in">
+            <h2 class="card-title"><i class="fa-solid fa-calendar-days text-accent"></i> 輸入您的西洋出生年月日</h2>
+            <div class="input-container">
+                <div class="input-group">
+                    <label for="birth-date">選擇西元生日</label>
+                    <input type="date" id="birth-date" value="2000-01-01">
+                </div>
+                <button class="btn btn-primary" id="btn-calculate">
+                    <i class="fa-solid fa-star-of-david"></i> 開始分析生命密碼
+                </button>
+            </div>
+        </section>
+
+        <!-- 分析結果面版 (預設隱藏，計算後呈現) -->
+        <div class="result-layout" id="result-section" style="display: none;">
+            
+            <!-- 左側：靈數主卡與九宮格 -->
+            <div class="left-column">
+                <!-- 核心靈數卡 -->
+                <div class="card num-main-card animate-fade-in delay-100">
+                    <div class="badge-container">
+                        <span class="badge" id="destiny-num">?</span>
+                    </div>
+                    <h3 class="num-title"><span id="destiny-num-name">?</span> 號人</h3>
+                    <p class="num-keyword" id="destiny-keyword">加載中...</p>
+                    
+                    <div class="stats-bars">
+                        <div class="bar-group">
+                            <div class="bar-label">
+                                <span>天賦數 (Talent Numbers)</span>
+                                <span id="talent-nums">?, ?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 九宮格與連線卡 -->
+                <div class="card grid-card animate-fade-in delay-200">
+                    <h3 class="card-title"><i class="fa-solid fa-table-cells text-accent"></i> 命運九宮格</h3>
+                    
+                    <div class="grid-container">
+                        <!-- 3x3 九宮格 -->
+                        <div class="numerology-grid">
+                            <div class="grid-cell" id="cell-1"><span class="cell-num">1</span><span class="cell-count" id="count-1">0</span></div>
+                            <div class="grid-cell" id="cell-2"><span class="cell-num">2</span><span class="cell-count" id="count-2">0</span></div>
+                            <div class="grid-cell" id="cell-3"><span class="cell-num">3</span><span class="cell-count" id="count-3">0</span></div>
+                            <div class="grid-cell" id="cell-4"><span class="cell-num">4</span><span class="cell-count" id="count-4">0</span></div>
+                            <div class="grid-cell" id="cell-5"><span class="cell-num">5</span><span class="cell-count" id="count-5">0</span></div>
+                            <div class="grid-cell" id="cell-6"><span class="cell-num">6</span><span class="cell-count" id="count-6">0</span></div>
+                            <div class="grid-cell" id="cell-7"><span class="cell-num">7</span><span class="cell-count" id="count-7">0</span></div>
+                            <div class="grid-cell" id="cell-8"><span class="cell-num">8</span><span class="cell-count" id="count-8">0</span></div>
+                            <div class="grid-cell" id="cell-9"><span class="cell-num">9</span><span class="cell-count" id="count-9">0</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="connections-box">
+                        <h4><i class="fa-solid fa-share-nodes text-accent"></i> 天賦特質連線 (<span id="connection-count">0</span>)</h4>
+                        <ul class="connections-list" id="connections-ul">
+                            <!-- 連線將動態渲染 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：性格特質分析報告 -->
+            <div class="right-column">
+                <div class="card report-card animate-fade-in delay-200">
+                    <h3 class="card-title"><i class="fa-solid fa-file-invoice text-accent"></i> 性格特質解密報告</h3>
+                    
+                    <div class="report-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-compass"></i> 核心性格特質</h4>
+                        <p id="report-personality">分析中...</p>
+                    </div>
+
+                    <div class="report-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-gift"></i> 天賦優勢</h4>
+                        <p id="report-strengths">分析中...</p>
+                    </div>
+
+                    <div class="report-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-triangle-exclamation"></i> 人生盲點與課題</h4>
+                        <p id="report-weaknesses">分析中...</p>
+                    </div>
+
+                    <div class="report-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-heart"></i> 感情與人際關係</h4>
+                        <p id="report-love">分析中...</p>
+                    </div>
+
+                    <!-- 幸運色與寶石 -->
+                    <div class="luck-grid">
+                        <div class="luck-box">
+                            <span class="luck-label">幸運顏色</span>
+                            <span class="luck-value" id="luck-color">-</span>
+                        </div>
+                        <div class="luck-box">
+                            <span class="luck-label">幸運寶石</span>
+                            <span class="luck-value" id="luck-gem">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SEO FAQ 常見問題問答區 -->
+        <section class="card faq-card animate-fade-in delay-300">
+            <h2 class="card-title"><i class="fa-solid fa-circle-question text-accent"></i> 生命靈數常見問答 (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 class="faq-question">Q1：什麼是生命靈數（Life Path Number）？</h3>
+                    <div class="faq-answer">
+                        生命靈數源自古希臘哲學家、數學家畢達哥拉斯的「占數術（Numerology）」。他認為宇宙萬物都由數字構成，每個數字都攜帶著獨特的能量頻率。生命靈數代表您出生時就攜帶的人生密碼，能揭示您的真實性格、隱藏天賦、人際盲點以及一生的命運走向。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Q2：生命靈數九宮格與連線是什麼意思？</h3>
+                    <div class="faq-answer">
+                        我們將生日的西元年月日拆開，把每個數字填入一個 3x3 的九宮格中。
+                        *   **圈數越多**：代表您在該數字所象徵的特質能量越強。
+                        *   **特質連線（Lines）**：當三個相連的數字都被圈中時，就形成了一條「特質連線」。不同的連線象徵著不同的天賦天性。例如：
+                            *   **1-2-3**：藝術與感性線，具備極佳的創意與表達力。
+                            *   **4-5-6**：組織與執行線，做事實事求是、條理分明。
+                            *   **7-8-9**：權力與貴人線，有領導魅力且容易獲得他人協助。
+                            *   **1-5-9**：事業成功線，目標明確，執行力強。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Q3：生命靈數計算結果一輩子都不會變嗎？</h3>
+                    <div class="faq-answer">
+                        **是的。** 因為生命靈數是基於您的「出生年月日（陽曆）」所計算出來的，您的出生日期是恆久不變的，因此生命靈數也是您一生的核心特質。不過，人會隨著生命經驗的累積，學習如何調和自己數字的缺點、發揮天賦，達到更好的自我實現。
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="app-footer">
+        <div class="container">
+            <p>© 2026 AstroNumerology. 西洋古典占數術與九宮格連線分析工具。</p>
+            <p class="github-badge">託管於 GitHub Pages | 完全隱私保密</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script src="app.js"></script>
+</body>
+</html>
