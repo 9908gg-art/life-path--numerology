@@ -83,7 +83,7 @@ body {
 /* 頁首 Header */
 .app-header {
     position: relative;
-    padding: 60px 0 36px;
+    padding: 24px 0 12px;
     text-align: center;
     background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 60%);
 }
@@ -92,9 +92,9 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     background: rgba(245, 158, 11, 0.05);
-    padding: 8px 20px;
+    padding: 4px 12px;
     border-radius: 50px;
     border: 1px solid var(--border-color);
 }
@@ -112,7 +112,7 @@ body {
 }
 
 .app-header h1 {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
     margin-bottom: 12px;
     background: linear-gradient(135deg, #ffffff 40%, #fcd34d 100%);
@@ -123,7 +123,7 @@ body {
 
 .app-header .subtitle {
     color: var(--text-secondary);
-    font-size: 1.05rem;
+    font-size: 0.85rem;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -141,10 +141,10 @@ body {
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 28px;
+    padding: 14px 18px;
     box-shadow: var(--shadow-md);
     transition: var(--transition-smooth);
-    margin-bottom: 24px;
+    margin-bottom: 12px;
 }
 
 .card:hover {
@@ -153,9 +153,9 @@ body {
 }
 
 .card-title {
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -165,7 +165,7 @@ body {
 .input-container {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 20px;
+    gap: 12px;
     align-items: flex-end;
 }
 
@@ -185,9 +185,9 @@ input[type="date"] {
     background-color: rgba(6, 4, 10, 0.8);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    padding: 14px 20px;
+    padding: 8px 12px;
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 1px;
     outline: none;
@@ -203,7 +203,7 @@ input[type="date"]:focus {
 .result-layout {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
-    gap: 24px;
+    gap: 12px;
     margin-top: 12px;
 }
 
@@ -211,7 +211,7 @@ input[type="date"]:focus {
 .right-column {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
 }
 
 /* 核心靈數主卡 */
@@ -222,7 +222,7 @@ input[type="date"]:focus {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 20px 10px;
 }
 
 .badge-container {
@@ -233,9 +233,9 @@ input[type="date"]:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 90px;
-    height: 90px;
-    font-size: 3rem;
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--color-accent);
     background: rgba(6, 4, 10, 0.8);
@@ -246,22 +246,22 @@ input[type="date"]:focus {
 }
 
 .num-title {
-    font-size: 1.75rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     color: var(--text-primary);
 }
 
 .num-keyword {
     color: var(--color-accent-light);
     font-weight: 500;
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     letter-spacing: 2px;
     background: rgba(245, 158, 11, 0.05);
-    padding: 6px 16px;
+    padding: 4px 12px;
     border-radius: 50px;
     border: 1px solid rgba(245, 158, 11, 0.1);
-    margin-bottom: 24px;
+    margin-bottom: 12px;
 }
 
 .stats-bars {
@@ -293,15 +293,15 @@ input[type="date"]:focus {
 .grid-container {
     display: flex;
     justify-content: center;
-    margin: 10px 0 24px;
+    margin: 5px 0 12px;
 }
 
 .numerology-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    width: 270px;
-    height: 270px;
+    width: 180px;
+    height: 180px;
 }
 
 .grid-cell {
@@ -330,7 +330,7 @@ input[type="date"]:focus {
 }
 
 .cell-num {
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.2);
     transition: var(--transition-smooth);
@@ -364,20 +364,20 @@ input[type="date"]:focus {
 /* 特質連線清單 */
 .connections-box {
     border-top: 1px solid var(--border-color);
-    padding-top: 20px;
+    padding-top: 10px;
 }
 
 .connections-box h4 {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .connections-list {
     list-style-type: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .connection-item {
@@ -386,9 +386,9 @@ input[type="date"]:focus {
     align-items: center;
     background: rgba(245, 158, 11, 0.02);
     border: 1px solid rgba(245, 158, 11, 0.08);
-    padding: 10px 16px;
+    padding: 6px 10px;
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    font-size: 0.75rem;
 }
 
 .connection-name {
@@ -405,12 +405,12 @@ input[type="date"]:focus {
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
 }
 
 .report-section {
     border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-    padding-bottom: 16px;
+    padding-bottom: 8px;
 }
 
 .report-section:last-of-type {
@@ -419,17 +419,17 @@ input[type="date"]:focus {
 }
 
 .section-subtitle {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--color-accent-light);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .report-section p {
-    font-size: 0.9rem;
+    font-size: 0.80rem;
     color: #e2e8f0;
     text-align: justify;
 }
@@ -438,14 +438,14 @@ input[type="date"]:focus {
 .luck-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 6px;
 }
 
 .luck-box {
     background: rgba(139, 92, 246, 0.05);
     border: 1px solid var(--border-color);
-    padding: 14px;
+    padding: 8px;
     border-radius: var(--radius-sm);
     text-align: center;
     display: flex;
@@ -460,7 +460,7 @@ input[type="date"]:focus {
 }
 
 .luck-value {
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--text-primary);
 }
@@ -471,9 +471,9 @@ input[type="date"]:focus {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 14px 28px;
+    padding: 8px 16px;
     border-radius: var(--radius-sm);
     border: none;
     cursor: pointer;
@@ -501,7 +501,7 @@ input[type="date"]:focus {
 
 .faq-item {
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 16px;
+    padding-bottom: 8px;
 }
 
 .faq-item:last-child {
